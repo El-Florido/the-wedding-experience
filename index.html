@@ -158,6 +158,11 @@ select option{color:#111a16;background:#fff}
 .check input{width:22px;height:22px;margin:0;accent-color:var(--gold);flex:none}
 .err{color:#f0c8b4;font-size:14px;min-height:1.2em;margin:0 0 12px}
 form .btn{width:100%}
+.one{display:flex;gap:10px;margin-top:8px}
+.one input[type=email]{flex:1}
+.one .btn{width:auto;flex:none;min-height:50px;white-space:nowrap}
+.fine{font-size:13px;color:var(--mute);line-height:1.5;margin:0}
+@media(max-width:640px){.one{flex-direction:column}.one .btn{width:100%}}
 .hp{position:absolute;left:-9999px}
 .done h3{font-size:32px;margin-bottom:12px}
 [hidden]{display:none!important}
@@ -176,7 +181,8 @@ form .btn{width:100%}
 .pop .f2{display:grid;gap:10px}
 .pop input[type=text],.pop input[type=email],.pop select{min-height:48px}
 .pop .check{margin:4px 0 14px;font-size:13px}
-.pop .btn{width:100%}
+.pop .one{margin-top:0}
+.pop .fine{margin-top:2px}
 .pop .err{min-height:1.1em;margin:0 0 8px}
 .pop .later{display:block;margin:10px auto 0;background:none;border:0;color:var(--mute);font:400 14px Jost,sans-serif;text-decoration:underline;cursor:pointer;min-height:36px}
 @media(max-width:640px){.pop{align-items:flex-end;padding:0}.pop .card{border-radius:18px 18px 0 0;width:100%;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}}
@@ -241,7 +247,7 @@ footer{padding-bottom:100px}
 <nav aria-label="Hoofdnavigatie">
   <div class="in">
     <a class="mark" href="#top">Trouw Atelier</a>
-    <a class="btn" href="#lijst">Zet ons op de lijst</a>
+    <a class="btn" href="#lijst">Hou ons op de hoogte</a>
   </div>
 </nav>
 
@@ -259,7 +265,7 @@ footer{padding-bottom:100px}
         <li><span><b>Persoonlijk advies</b> in alle rust, zonder beursdrukte</span></li>
       </ul>
       <div class="cta">
-        <a class="btn" href="#lijst">Zet ons op de wachtlijst</a>
+        <a class="btn" href="#lijst">Hou ons op de hoogte</a>
         <small>Beperkt aantal plaatsen. Wie op de lijst staat, krijgt voorrang.</small>
       </div>
     </div>
@@ -354,7 +360,7 @@ footer{padding-bottom:100px}
 <section class="band dark" id="lijst">
   <div class="wrap signup">
     <div>
-      <h2>Zet jullie namen op de lijst</h2>
+      <h2>Als eerste op de hoogte</h2>
       <p class="soft" style="margin-top:20px">Het aantal koppels is bewust klein gehouden. Wie op de lijst staat, krijgt:</p>
       <ul class="perks">
         <li>Als eerste de ticketprijs</li>
@@ -371,27 +377,18 @@ footer{padding-bottom:100px}
         <input type="hidden" name="utm_campaign" id="utm_campaign">
         <input type="hidden" name="utm_content" id="utm_content">
         <p class="hp"><label>Laat dit veld leeg <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-        <div class="grid2">
-          <div class="f"><label for="naam">Jouw voornaam <span class="req">*</span></label><input type="text" id="naam" name="voornaam" autocomplete="given-name" required></div>
-          <div class="f"><label for="partner">Voornaam partner</label><input type="text" id="partner" name="partner" autocomplete="off"></div>
+        <input type="hidden" name="bron" id="bron">
+        <input type="hidden" name="toestemming" value="ja">
+        <label for="email">Jullie e-mailadres</label>
+        <div class="one">
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="naam@voorbeeld.be" required>
+          <button class="btn" type="submit" id="send">Hou ons op de hoogte</button>
         </div>
-        <div class="f"><label for="email">E-mailadres <span class="req">*</span></label><input type="email" id="email" name="email" autocomplete="email" inputmode="email" required></div>
-        <div class="grid2">
-          <div class="f"><label for="datum">Wanneer trouwen jullie? <span class="req">*</span></label>
-            <select id="datum" name="trouwjaar" required><option value="">Kies…</option><option>2027</option><option>2028</option><option>2029</option><option>Later</option><option>Nog niet vastgelegd</option></select></div>
-          <div class="f"><label for="gasten">Aantal gasten (ongeveer)</label>
-            <select id="gasten" name="gasten"><option value="">Kies…</option><option>Minder dan 50</option><option>50 tot 100</option><option>100 tot 150</option><option>Meer dan 150</option><option>Weten we nog niet</option></select></div>
-        </div>
-        <fieldset><legend>Welke vakken zijn voor jullie het belangrijkst? <span class="soft">(meerdere mogelijk)</span></legend><div class="chips2" id="chips"></div></fieldset>
-        <input type="hidden" name="vakken" id="vakken">
-        <div class="f"><label for="bron">Hoe hoorden jullie van ons?</label>
-          <select id="bron" name="bron"><option value="">Kies…</option><option>Instagram</option><option>Via vrienden of familie</option><option>Via El Florido</option><option>Via een van de specialisten</option><option>Anders</option></select></div>
-        <label class="check" for="ok"><input type="checkbox" id="ok" name="toestemming" value="ja" required><span>Ik ga akkoord dat El Florido mijn gegevens gebruikt om mij op de hoogte te houden van Trouw Atelier. Ze worden nergens anders voor gebruikt en niet gedeeld. Uitschrijven kan altijd.</span></label>
         <p class="err" id="err" role="alert"></p>
-        <button class="btn" type="submit" id="send">Zet ons op de lijst</button>
+        <p class="fine">Vrijblijvend. Door in te schrijven mag El Florido jullie mailen over Trouw Atelier, enkel daarover. Uitschrijven kan altijd.</p>
       </form>
       <div class="done" id="done" hidden tabindex="-1">
-        <h3 id="doneTitle">Welkom op de lijst</h3>
+        <h3 id="doneTitle">Jullie staan op de lijst</h3>
         <p class="soft">Jullie horen als eerste wanneer de line-up en de tickets bekend zijn. Kijk ook even in de map met promoties.</p>
         <a class="btn line" href="#top">Terug naar boven</a>
         <p class="preview" id="previewNote" hidden>Voorbeeldweergave: hier wordt niets verstuurd. Op de live pagina komt deze inschrijving binnen.</p>
@@ -417,7 +414,7 @@ footer{padding-bottom:100px}
 <section class="band dark">
   <div class="wrap closing">
     <h2>Eén avond. Alles wat jullie trouwdag bijzonder maakt.</h2>
-    <a class="btn" href="#lijst">Zet ons op de wachtlijst</a>
+    <a class="btn" href="#lijst">Hou ons op de hoogte</a>
   </div>
 </section>
 
@@ -434,24 +431,22 @@ footer{padding-bottom:100px}
   <div class="card">
     <button class="x" type="button" id="popX" aria-label="Sluiten">×</button>
     <p class="k">Beperkt aantal plaatsen</p>
-    <h3 id="popT">Zet jullie namen op de lijst</h3>
+    <h3 id="popT">Als eerste op de hoogte</h3>
     <p class="s">Als eerste de ticketprijs en voorrang op tickets. Vrijblijvend.</p>
     <form id="popForm" novalidate>
-      <div class="f2">
-        <input type="text" id="pNaam" placeholder="Jouw voornaam" autocomplete="given-name" aria-label="Jouw voornaam">
-        <input type="email" id="pMail" placeholder="E-mailadres" autocomplete="email" inputmode="email" aria-label="E-mailadres">
-        <select id="pJaar" aria-label="Wanneer trouwen jullie?"><option value="">Wanneer trouwen jullie?</option><option>2027</option><option>2028</option><option>2029</option><option>Later</option><option>Nog niet vastgelegd</option></select>
+      <div class="one">
+        <input type="email" id="pMail" placeholder="Jullie e-mailadres" autocomplete="email" inputmode="email" aria-label="Jullie e-mailadres">
+        <button class="btn" type="submit" id="pSend">Hou ons op de hoogte</button>
       </div>
-      <label class="check" for="pOk"><input type="checkbox" id="pOk"><span>El Florido mag mij op de hoogte houden van Trouw Atelier. Uitschrijven kan altijd.</span></label>
       <p class="err" id="pErr" role="alert"></p>
-      <button class="btn" type="submit" id="pSend">Zet ons op de lijst</button>
+      <p class="fine">El Florido mailt jullie enkel over Trouw Atelier. Uitschrijven kan altijd.</p>
       <button class="later" type="button" id="popLater">Eerst verder lezen</button>
     </form>
-    <div id="popDone" hidden><h3>Welkom op de lijst</h3><p class="s" style="margin:0">Jullie horen als eerste de ticketprijs en krijgen voorrang op tickets.</p></div>
+    <div id="popDone" hidden><h3>Jullie staan op de lijst</h3><p class="s" style="margin:0">Jullie horen als eerste de ticketprijs en krijgen voorrang op tickets.</p></div>
   </div>
 </div>
 
-<div class="bar" id="bar"><a class="btn" href="#lijst">Zet ons op de wachtlijst</a></div>
+<div class="bar" id="bar"><a class="btn" href="#lijst">Hou ons op de hoogte</a></div>
 
 <script>
 {
@@ -471,7 +466,6 @@ footer{padding-bottom:100px}
     ['Uitnodigingen en bedankjes','Drukwerk en geschenken op maat.']
   ];
   document.getElementById('elite').innerHTML = vakken.map(([t,d,host]) => `<li${host?' class="host-cat"':''}><b>${t}</b><span>${d}</span></li>`).join('');
-  document.getElementById('chips').innerHTML = vakken.map(([t],i) => `<label for="v${i}"><input type="checkbox" id="v${i}" value="${t}"><span>${t}</span></label>`).join('');
 
   /* missing photos show a labelled frame instead of a broken image */
   document.querySelectorAll('.ph img').forEach(img => {
@@ -492,25 +486,15 @@ footer{padding-bottom:100px}
   const form = document.getElementById('form'), err = document.getElementById('err'), send = document.getElementById('send'), done = document.getElementById('done');
   const isPreview = location.protocol === 'file:' || location.hostname === '' || /claude|anthropic|localhost|127\.0\.0\.1/.test(location.hostname);
   const showDone = () => {
-    const n = document.getElementById('naam').value.trim(), p = document.getElementById('partner').value.trim();
-    document.getElementById('doneTitle').textContent = `Welkom op de lijst, ${p ? n + ' en ' + p : n}`;
     document.getElementById('previewNote').hidden = !isPreview;
     form.hidden = true; done.hidden = false; done.focus();
   };
   form.addEventListener('submit', async e => {
     e.preventDefault();
     err.textContent = '';
-    let bad = null;
-    ['naam','email','datum'].forEach(id => {
-      const el = document.getElementById(id), v = el.value.trim();
-      const ok = v && (id !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
-      el.setAttribute('aria-invalid', ok ? 'false' : 'true');
-      if (!ok && !bad) bad = el;
-    });
-    const consent = document.getElementById('ok');
-    if (bad) { err.textContent = 'Vul de velden met een * correct in.'; bad.focus(); return; }
-    if (!consent.checked) { err.textContent = 'Vink het akkoord aan zodat we jullie mogen contacteren.'; consent.focus(); return; }
-    document.getElementById('vakken').value = [...document.querySelectorAll('#chips input:checked')].map(x => x.value).join(', ');
+    const email = document.getElementById('email'), ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    email.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    if (!ok) { err.textContent = 'Vul een geldig e-mailadres in.'; email.focus(); return; }
     if (isPreview) { showDone(); return; }
     send.disabled = true; send.textContent = 'Even geduld…';
     /* send to the Google Sheet */
@@ -521,7 +505,7 @@ footer{padding-bottom:100px}
       showDone();
     } catch (x) {
       err.textContent = 'Er ging iets mis bij het versturen. Probeer het zo meteen opnieuw.';
-      send.disabled = false; send.textContent = 'Zet ons op de lijst';
+      send.disabled = false; send.textContent = 'Hou ons op de hoogte';
     }
   });
 
@@ -540,7 +524,7 @@ footer{padding-bottom:100px}
       if (shown || (!force && (seen('aangemeld') || seen('popup') || inView()))) return;
       shown = true; lastFocus = document.activeElement;
       pop.hidden = false; requestAnimationFrame(() => pop.classList.add('on'));
-      setTimeout(() => document.getElementById('pNaam').focus({ preventScroll: true }), 350);
+      setTimeout(() => document.getElementById('pMail').focus({ preventScroll: true }), 350);
       removeEventListener('scroll', onScroll);
     };
     const close = () => {
@@ -557,18 +541,16 @@ footer{padding-bottom:100px}
     addEventListener('keydown', e => { if (e.key === 'Escape' && pop.classList.contains('on')) close(); });
     pf.addEventListener('submit', async e => {
       e.preventDefault(); pe.textContent = '';
-      const n = document.getElementById('pNaam'), m = document.getElementById('pMail'), j = document.getElementById('pJaar'), ok = document.getElementById('pOk');
-      const bad = !n.value.trim() ? n : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim()) ? m : !j.value ? j : null;
-      [n, m, j].forEach(el => el.setAttribute('aria-invalid', el === bad ? 'true' : 'false'));
-      if (bad) { pe.textContent = 'Vul je voornaam, e-mail en trouwjaar in.'; bad.focus(); return; }
-      if (!ok.checked) { pe.textContent = 'Vink het akkoord aan zodat we jullie mogen contacteren.'; ok.focus(); return; }
-      const data = new URLSearchParams({ voornaam: n.value.trim(), email: m.value.trim(), trouwjaar: j.value, toestemming: 'ja', bron: 'Pop-up',
+      const m = document.getElementById('pMail'), good = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim());
+      m.setAttribute('aria-invalid', good ? 'false' : 'true');
+      if (!good) { pe.textContent = 'Vul een geldig e-mailadres in.'; m.focus(); return; }
+      const data = new URLSearchParams({ email: m.value.trim(), toestemming: 'ja', bron: 'Pop-up',
         utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '', utm_content: q.get('utm_content') || '' });
       const btn = document.getElementById('pSend');
       if (!isPreview) {
         btn.disabled = true; btn.textContent = 'Even geduld…';
         try { await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() }); }
-        catch (x) { pe.textContent = 'Er ging iets mis. Probeer het zo meteen opnieuw.'; btn.disabled = false; btn.textContent = 'Zet ons op de lijst'; return; }
+        catch (x) { pe.textContent = 'Er ging iets mis. Probeer het zo meteen opnieuw.'; btn.disabled = false; btn.textContent = 'Hou ons op de hoogte'; return; }
       }
       mark('aangemeld'); mark('popup');
       pf.hidden = true; document.getElementById('popDone').hidden = false;
