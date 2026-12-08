@@ -504,6 +504,26 @@ footer{padding-bottom:100px}
     document.getElementById('previewNote').hidden = !isPreview;
     form.hidden = true; done.hidden = false; done.focus();
   };
+  /* Send one sign-up to the Google Sheet. The Apps Script still requires 'voornaam' and 'trouwjaar'
+     (from the old, longer form), so they are filled in when the form no longer asks for them.
+     The response is read, so a refusal from the script shows an error instead of a false "on the list". */
+  async function sendToSheet(params) {
+    if (!params.get('voornaam')) params.set('voornaam', '(niet gevraagd)');
+    if (!params.get('trouwjaar')) params.set('trouwjaar', '(niet gevraagd)');
+    const body = params.toString();
+    let res;
+    try {
+      res = await fetch(SHEET_URL, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+    } catch (x) {
+      /* the response could not be read (network or browser restriction): send blind, as before */
+      await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+      return;
+    }
+    let out = null;
+    try { out = await res.json(); } catch (x) { out = null; }
+    if (!res.ok || (out && out.ok === false)) throw new Error((out && out.error) || ('HTTP ' + res.status));
+  }
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     err.textContent = '';
@@ -513,9 +533,8 @@ footer{padding-bottom:100px}
     if (isPreview) { showDone(); return; }
     send.disabled = true; send.textContent = 'Even geduld…';
     /* send to the Google Sheet */
-    const body = new URLSearchParams(new FormData(form)).toString();
     try {
-      await fetch(SHEET_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body });
+      await sendToSheet(new URLSearchParams(new FormData(form)));
       mark('aangemeld');
       showDone();
     } catch (x) {
@@ -564,7 +583,7 @@ footer{padding-bottom:100px}
       const btn = document.getElementById('pSend');
       if (!isPreview) {
         btn.disabled = true; btn.textContent = 'Even geduld…';
-        try { await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() }); }
+        try { await sendToSheet(data); }
         catch (x) { pe.textContent = 'Er ging iets mis. Probeer het zo meteen opnieuw.'; btn.disabled = false; btn.textContent = 'Hou ons op de hoogte'; return; }
       }
       mark('aangemeld'); mark('popup');
